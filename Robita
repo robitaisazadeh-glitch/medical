@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلامت‌یار | همراه هوشمند سلامت شما</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', sans-serif;
+  }
+
+  :root {
+    --primary: #2e8b7a;
+    --primary-light: #4fb3a0;
+    --primary-dark: #1f6357;
+    --accent: #7ec8b8;
+    --bg-gradient: linear-gradient(135deg, #e8f6f3 0%, #d4ece8 50%, #c2e4dd 100%);
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --text-dark: #1e3d38;
+    --text-soft: #4a6b66;
+    --danger: #e05a5a;
+    --warning: #e6a23c;
+    --success: #3aa856;
+    --shadow: 0 12px 40px rgba(46, 139, 122, 0.18);
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* بک‌گراند دکوراتیو آرامش‌بخش */
+  body::before {
+    content: '';
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(126,200,184,0.35) 0%, transparent 70%);
+    top: -150px;
+    left: -150px;
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 12s ease-in-out infinite;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(79,179,160,0.25) 0%, transparent 70%);
+    bottom: -120px;
+    right: -120px;
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 15s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -30px); }
+  }
+
+  .container {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== کارت اصلی ===== */
+  .card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 45px 40px;
+    border: 1px solid rgba(255,255,255,0.6);
+    animation: fadeInUp 0.7s ease;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .logo-icon {
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 8px 20px rgba(46,139,122,0.35);
+  }
+
+  .logo h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .tagline {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 14px;
+    margin-bottom: 30px;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 5px;
+    height: 22px;
+    background: linear-gradient(to bottom, var(--primary), var(--accent));
+    border-radius: 4px;
+  }
+
+  /* ===== فرم‌ها ===== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  input, select, textarea {
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 2px solid #d8ebe7;
+    background: #f6fbfa;
+    font-size: 15px;
+    color: var(--text-dark);
+    transition: all 0.25s ease;
+    outline: none;
+    font-family: inherit;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--primary-light);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(79,179,160,0.15);
+  }
+
+  input::placeholder { color: #9bb8b2; }
+
+  .btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(46,139,122,0.35);
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(46,139,122,0.45);
+  }
+
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    background: #eef7f5;
+    color: var(--primary-dark);
+    border: 2px solid #d0e8e3;
+  }
+
+  .btn-secondary:hover {
+    background: #e0f2ee;
+  }
+
+  /* ===== بخش BP ===== */
+  .bp-display {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #f0faf8 0%, #e2f4f0 100%);
+    border-radius: 22px;
+    margin-bottom: 22px;
+    border: 2px dashed #b8e0d8;
+  }
+
+  .bp-value {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+
+  .bp-unit {
+    font-size: 15px;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  .bp-status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .status-normal { background: #d9f5e0; color: #1e7a3a; }
+  .status-elevated { background: #fdf3d9; color: #a06d12; }
+  .status-high { background: #fde3d9; color: #b3451f; }
+  .status-very-high { background: #fbd9d9; color: #b02323; }
+  .status-low { background: #dde9fb; color: #2a5db0; }
+
+  .bp-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* ===== نتیجه و راهنمایی ===== */
+  .guidance {
+    margin-top: 22px;
+    padding: 22px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f3fbf9 100%);
+    border: 2px solid #d8ebe7;
+    animation: fadeInUp 0.5s ease;
+  }
+
+  .guidance h3 {
+    color: var(--primary-dark);
+    font-size: 17px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .guidance p, .guidance li {
+    font-size: 14.5px;
+    line-height: 2;
+    color: var(--text-soft);
+  }
+
+  .guidance ul {
+    list-style: none;
+    padding-right: 0;
+  }
+
+  .guidance li {
+    padding-right: 28px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+
+  .guidance li::before {
+    content: '✓';
+    position: absolute;
+    right: 0;
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .doctor-note {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #eaf7f4, #d9f0eb);
+    border-radius: 16px;
+    border-right: 4px solid var(--primary);
+    font-size: 14px;
+    color: var(--primary-dark);
+    line-height: 1.9;
+  }
+
+  /* ===== هدر پروفایل ===== */
+  .profile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    padding: 16px 22px;
+    border-radius: 18px;
+    color: #fff;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(46,139,122,0.3);
+  }
+
+  .profile-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .profile-info .name {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .profile-info .meta {
+    font-size: 12.5px;
+    opacity: 0.9;
+  }
+
+  .logout-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 600;
+    transition: 0.25s;
+  }
+
+  .logout-btn:hover { background: rgba(255,255,255,0.35); }
+
+  /* ===== تاریخچه ===== */
+  .history-list {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f6fbfa;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid #e0f0ec;
+    font-size: 14px;
+  }
+
+  .history-item .val {
+    font-weight: 700;
+    color: var(--primary-dark);
+    direction: ltr;
+  }
+
+  .history-item .time {
+    color: var(--text-soft);
+    font-size: 12.5px;
+  }
+
+  /* ===== مخفی کردن بخش‌ها ===== */
+  .hidden { display: none !important; }
+
+  /* ===== ریسپانسیو ===== */
+  @media (max-width: 600px) {
+    .card { padding: 30px 22px; border-radius: 22px; }
+    .form-grid, .bp-form-row { grid-template-columns: 1fr; }
+    .bp-value { font-size: 40px; }
+    .logo h1 { font-size: 22px; }
+  }
+
+  /* ===== انیمیشن ضربان قلب ===== */
+  .heartbeat {
+    animation: beat 1.6s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+  }
+
+  /* ===== هشدار پزشکی ===== */
+  .emergency {
+    background: linear-gradient(135deg, #fde8e8, #fbd5d5);
+    border: 2px solid #f0a5a5;
+    color: #a11f1f;
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.9;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ================= ورود به سایت ================= -->
+  <div class="card" id="loginSection">
+    <div class="logo">
+      <div class="logo-icon">🩺</div>
+      <h1>سلامت‌یار</h1>
+    </div>
+    <p class="tagline">همراه هوشمند سلامت شما — آرامش، مراقبت و راهنمایی در کنار هم 💚</p>
+
+    <div class="section-title">خوش آمدید! لطفاً اطلاعات خود را وارد کنید</div>
+
+    <form id="loginForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>👤 نام</label>
+          <input type="text" id="firstName" placeholder="مثلاً: علی" required>
+        </div>
+        <div class="form-group">
+          <label>👤 نام خانوادگی</label>
+          <input type="text" id="lastName" placeholder="مثلاً: محمدی" required>
+        </div>
+        <div class="form-group">
+          <label>🎂 سن</label>
+          <input type="number" id="age" placeholder="مثلاً: 35" min="1" max="120" required>
+        </div>
+        <div class="form-group">
+          <label>🩹 بیماری زمینه‌ای (در صورت وجود)</label>
+          <select id="disease">
+            <option value="none">هیچ‌کدام / سالم</option>
+            <option value="diabetes">دیابت</option>
+            <option value="hypertension">فشار خون بالا</option>
+            <option value="heart">بیماری قلبی</option>
+            <option value="kidney">بیماری کلیوی</option>
+            <option value="asthma">آسم / تنفسی</option>
+            <option value="other">سایر</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>📝 توضیحات بیشتر (اختیاری)</label>
+          <textarea id="notes" rows="2" placeholder="اگر بیماری یا شرایط خاصی دارید اینجا بنویسید..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <span class="heartbeat">💚</span> ورود به پنل سلامت
+      </button>
+    </form>
+  </div>
+
+  <!-- ================= پنل اصلی ================= -->
+  <div class="card hidden" id="mainSection">
+
+    <!-- هدر پروفایل -->
+    <div class="profile-bar">
+      <div class="profile-info">
+        <div class="avatar">🧑‍⚕️</div>
+        <div>
+          <div class="name" id="profileName">—</div>
+          <div class="meta" id="profileMeta">—</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">خروج</button>
+    </div>
+
+    <!-- ورود اطلاعات فشار خون -->
+    <div class="section-title">اندازه‌گیری فشار خون</div>
+    <form id="bpForm">
+      <div class="bp-form-row">
+        <div class="form-group">
+          <label>❤️ فشار سیستولیک (عدد بالا)</label>
+          <input type="number" id="systolic" placeholder="مثلاً: 120" min="60" max="260" required>
+        </div>
+        <div class="form-group">
+          <label>💙 فشار دیاستولیک (عدد پایین)</label>
+          <input type="number" id="diastolic" placeholder="مثلاً: 80" min="30" max="160" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        🔍 بررسی و دریافت راهنمایی پزشکی
+      </button>
+    </form>
+
+    <!-- نمایش نتیجه -->
+    <div id="resultBox" class="hidden">
+      <div class="bp-display" style="margin-top:22px;">
+        <div class="bp-value" id="bpValue">—</div>
+        <div class="bp-unit">mmHg (میلی‌متر جیوه)</div>
+        <div id="bpStatus" class="bp-status status-normal">—</div>
+      </div>
+
+      <div class="guidance" id="guidanceBox"></div>
+    </div>
+
+    <!-- تاریخچه -->
+    <div id="historySection" class="hidden">
+      <div class="section-title" style="margin-top:28px;">📅 تاریخچه اندازه‌گیری‌ها</div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  /* ========== ذخیره اطلاعات کاربر ========== */
+  let currentUser = null;
+  let history = [];
+
+  /* ========== ورود ========== */
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName  = document.getElementById('lastName').value.trim();
+    const age       = document.getElementById('age').value;
+    const disease   = document.getElementById('disease').value;
+    const notes     = document.getElementById('notes').value.trim();
+
+    if (!firstName || !lastName || !age) return;
+
+    currentUser = { firstName, lastName, age, disease, notes };
+
+    // نمایش نام بیماری
+    const diseaseNames = {
+      none: 'سالم',
+      diabetes: 'دیابت',
+      hypertension: 'فشار خون بالا',
+      heart: 'بیماری قلبی',
+      kidney: 'بیماری کلیوی',
+      asthma: 'آسم / تنفسی',
+      other: 'سایر'
+    };
+
+    document.getElementById('profileName').textContent = `${firstName} ${lastName}`;
+    document.getElementById('profileMeta').textContent =
+      `سن: ${age} سال  •  وضعیت: ${diseaseNames[disease]}`;
+
+    // جابجایی بخش‌ها
+    document.getElementById('loginSection').classList.add('hidden');
+    document.getElementById('mainSection').classList.remove('hidden');
+
+    // خوش‌آمدگویی
+    setTimeout(() => {
+      alert(`سلام ${firstName} عزیز 💚\nبه سلامت‌یار خوش آمدی.\nاینجا هستیم تا با آرامش، فشار خونت رو بررسی کنیم و راهنمایی‌ات کنیم.`);
+    }, 400);
+  });
+
+  /* ========== بررسی فشار خون ========== */
+  document.getElementById('bpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const systolic  = parseInt(document.getElementById('systolic').value);
+    const diastolic = parseInt(document.getElementById('diastolic').value);
+
+    if (!systolic || !diastolic) return;
+
+    // تعیین وضعیت
+    let status, statusClass, statusText, guidanceHTML, isEmergency = false;
+
+    if (systolic < 90 || diastolic < 60) {
+      // فشار پایین
+      statusClass = 'status-low';
+      statusText = 'فشار خون پایین';
+      guidanceHTML = buildGuidance('low', systolic, diastolic);
+    }
+    else if (systolic < 120 && diastolic < 80) {
+      // نرمال
+      statusClass = 'status-normal';
+      statusText = 'فشار خون طبیعی ✅';
+      guidanceHTML = buildGuidance('normal', systolic, diastolic);
+    }
+    else if (systolic < 130 && diastolic < 80) {
+      // کمی بالا
+      statusClass = 'status-elevated';
+      statusText = 'فشار خون کمی بالا';
+      guidanceHTML = buildGuidance('elevated', systolic, diastolic);
+    }
+    else if (systolic < 140 || diastolic < 90) {
+      // مرحله ۱
+      statusClass = 'status-high';
+      statusText = 'فشار خون بالا (مرحله ۱)';
+      guidanceHTML = buildGuidance('high1', systolic, diastolic);
+    }
+    else if (systolic < 180 || diastolic < 120) {
+      // مرحله ۲
+      statusClass = 'status-high';
+      statusText = 'فشار خون بالا (مرحله ۲)';
+      guidanceHTML = buildGuidance('high2', systolic, diastolic);
+    }
+    else {
+      // بحرانی
+      statusClass = 'status-very-high';
+      statusText = '🚨 بحران فشار خون';
+      guidanceHTML = buildGuidance('crisis', systolic, diastolic);
+      isEmergency = true;
+    }
+
+    // نمایش نتیجه
+    document.getElementById('bpValue').textContent = `${systolic} / ${diastolic}`;
+    const statusEl = document.getElementById('bpStatus');
+    statusEl.textContent = statusText;
+    statusEl.className = 'bp-status ' + statusClass;
+
+    document.getElementById('guidanceBox').innerHTML = guidanceHTML;
+
+    document.getElementById('resultBox').classList.remove('hidden');
+
+    // اضافه به تاریخچه
+    history.unshift({
+      systolic, diastolic,
+      status: statusText,
+      time: new Date().toLocaleString('fa-IR')
+    });
+    renderHistory();
+
+    // اسکرول نرم
+    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* ========== ساخت متن راهنمایی پزشکی ========== */
+  function buildGuidance(type, sys, dia) {
+    const userDisease = currentUser.disease;
+    let html = '';
+
+    const diseaseNote = getDiseaseNote(userDisease, type);
+
+    switch(type) {
+      case 'normal':
+        html = `
+          <h3>🟢 وضعیت شما عالی است!</h3>
+          <p>فشار خون شما در محدوده طبیعی قرار دارد. این یعنی قلب و عروق شما در حال خوبی کار می‌کنند.</p>
+          <h3 style="margin-top:14px;">💡 پیشنهادهای سلامتی:</h3>
+          <ul>
+            <li>رژیم غذایی متعادل و کم‌نمک را ادامه دهید</li>
+            <li>روزانه حداقل ۳۰ دقیقه پیاده‌روی کنید</li>
+            <li>آب کافی بنوشید و خواب منظم داشته باشید</li>
+            <li>هر ۶ ماه یکبار فشار خون خود را چک کنید</li>
+          </ul>
+          ${diseaseNote}
+        `;
+        break;
+
+      case 'elevated':
+        html = `
+          <h3>🟡 فشار خون شما کمی بالاتر از حد مطلوب است</h3>
+          <p>هنوز جای نگرانی نیست، اما بهتر است کمی بیشتر به خودتان برسید.</p>
+          <h3 style="margin-top:14px;">💡 چه کار کنیم؟</h3>
+          <ul>
+            <li>مصرف نمک را کاهش دهید (زیر ۵ گرم در روز)</li>
+            <li>از غذاهای چرب و فست‌فود پرهیز کنید</li>
+            <li>استرس را مدیریت کنید (مدیتیشن، یوگا، تنفس عمیق)</li>
+            <li>فعالیت بدنی روزانه را جدی بگیرید</li>
+            <li>فشار خون را هفتگی اندازه‌گیری کنید</li>
+          </ul>
+          ${diseaseNote}
+        `;
+        break;
+
+      case 'high1':
+        html = `
+          <h3>🟠 فشار خون بالا — مرحله ۱</h3>
+          <p>فشار خون شما در محدوده‌ای است که نیاز به توجه دارد. توصیه می‌شود تغییرات جدی در سبک زندگی ایجاد کنید.</p>
+          <h3 style="margin-top:14px;">💡 توصیه‌های پزشکی:</h3>
+          <ul>
+            <li>حتماً در اولین فرصت به پزشک مراجعه کنید</li>
+            <li>رژیم غذایی DASH (کم‌نمک، پرفیبر، پتاسیم‌دار) را شروع کنید</li>
+            <li>وزن خود را در محدوده سالم نگه دارید</li>
+            <li>الکل و سیگار را کنار بگذارید</li>
+            <li>فشار خون را روزانه ثبت کنید</li>
+          </ul>
+          <div class="doctor-note">
+            🩺 <strong>یادآوری:</strong> در صورت داشتن سردرد، سرگیجه، تاری دید یا درد قفسه سینه، فوراً به پزشک مراجعه کنید.
+          </div>
+          ${diseaseNote}
+        `;
+        break;
+
+      case 'high2':
+        html = `
+          <h3>🔴 فشار خون بالا — مرحله ۲</h3>
+          <p>فشار خون شما به‌طور قابل توجهی بالا است و نیاز به درمان جدی دارد. لطفاً این وضعیت را نادیده نگیرید.</p>
+          <h3 style="margin-top:14px;">💡 اقدامات ضروری:</h3>
+          <ul>
+            <li>در اسرع وقت به پزشک متخصص مراجعه کنید</li>
+            <li>داروهای تجویزی را دقیقاً طبق نظر پزشک مصرف کنید</li>
+            <li>نمک را به حداقل برسانید (زیر ۳ گرم در روز)</li>
+            <li>فعالیت بدنی شدید نکنید تا زمان ویزیت پزشک</li>
+            <li>استرس را به حداقل برسانید</li>
+          </ul>
+          <div class="doctor-note">
+            🩺 <strong>هشدار:</strong> در صورت بروز علائم زیر فوراً به اورژانس مراجعه کنید:
+            درد شدید قفسه سینه، تنگی نفس، سردرد شدید، تاری دید، ضعف ناگهانی.
+          </div>
+          ${diseaseNote}
+        `;
+        break;
+
+      case 'low':
+        html = `
+          <h3>🔵 فشار خون پایین</h3>
+          <p>فشار خون شما کمتر از حد طبیعی است. این وضعیت ممکن است با سرگیجه، ضعف یا خستگی همراه باشد.</p>
+          <h3 style="margin-top:14px;">💡 توصیه‌های پزشکی:</h3>
+          <ul>
+            <li>آب و مایعات کافی بنوشید</li>
+            <li>از ایستادن ناگهانی پرهیز کنید</li>
+            <li>نمک را کاملاً حذف نکنید (با پزشک مشورت کنید)</li>
+            <li>غذاهای مغذی و منظم مصرف کنید</li>
+            <li>در صورت تکرار علائم به پزشک مراجعه کنید</li>
+          </ul>
+          ${diseaseNote}
+        `;
+        break;
+
+      case 'crisis':
+        html = `
+          <div class="emergency">
+            🚨 <div>
+              <strong>وضعیت بحرانی!</strong><br>
+              فشار خون شما بسیار بالا است. لطفاً <strong>فوراً</strong> به اورژانس مراجعه کنید یا با شماره ۱۱۵ تماس بگیرید.
+              تا رسیدن کمک، دراز بکشید، آرام باشید و از فعالیت بدنی خودداری کنید.
+            </div>
+          </div>
+          <div class="doctor-note" style="margin-top:14px;">
+            🩺 <strong>علائم هشدار جدی:</strong> درد قفسه سینه، تنگی نفس، سردرد شدید، تاری دید، ضعف یک طرفه بدن، اختلال تکلم — در صورت وجود هر یک، فوراً اورژانس.
+          </div>
+        `;
+        break;
+    }
+
+    return html;
+  }
+
+  /* ========== یادداشت بیماری زمینه‌ای ========== */
+  function getDiseaseNote(disease, bpType) {
+    const high = (bpType === 'high1' || bpType === 'high2' || bpType === 'crisis');
+
+    switch(disease) {
+      case 'diabetes':
+        return `<div class="doctor-note">
+          🩸 <strong>توجه ویژه برای دیابت:</strong> افراد دیابتی باید فشار خون خود را دقیق‌تر کنترل کنند (هدف معمولاً زیر ۱۳۰/۸۰).
+          ${high ? 'با توجه به فشار خون بالا، حتماً با پزشک خود درباره تنظیم داروها مشورت کنید.' : 'کنترل منظم قند و فشار خون را ادامه دهید.'}
+        </div>`;
+
+      case 'hypertension':
+        return `<div class="doctor-note">
+          💊 <strong>توجه ویژه برای فشار خون بالا:</strong> با سابقه فشار خون بالا، بسیار مهم است که داروهای خود را منظم مصرف کنید
+          ${high ? 'و امروز حتماً به پزشک مراجعه کنید.' : 'و سبک زندگی سالم را حفظ کنید.'}
+        </div>`;
+
+      case 'heart':
+        return `<div class="doctor-note">
+          ❤️ <strong>توجه ویژه برای بیماری قلبی:</strong>
+          ${high ? 'فشار خون بالا برای قلب شما خطر جدی است. لطفاً در اسرع وقت به پزشک قلب مراجعه کنید.' : 'وضعیت فشار خون شما خوب است، اما مراقبت قلبی خود را ادامه دهید.'}
+        </div>`;
+
+      case 'kidney':
+        return `<div class="doctor-note">
+          🫘 <strong>توجه ویژه برای بیماری کلیوی:</strong> کلیه‌ها به فشار خون حساس هستند.
+          ${high ? 'فشار خون بالا می‌تواند به کلیه‌ها آسیب بزند — حتماً با پزشک نفرولوژیست مشورت کنید.' : 'کنترل فشار خون به سلامت کلیه‌های شما کمک می‌کند.'}
+        </div>`;
+
+      case 'asthma':
+        return `<div class="doctor-note">
+          🫁 <strong>توجه ویژه برای آسم:</strong>
+          ${high ? 'فشار خون بالا ممکن است با برخی داروهای تنفسی تداخل داشته باشد؛ با پزشک خود مشورت کنید.' : 'وضعیت فشار خون شما مناسب است.'}
+        </div>`;
+
+      default:
+        return '';
+    }
+  }
+
+  /* ========== نمایش تاریخچه ========== */
+  function renderHistory() {
+    const section = document.getElementById('historySection');
+    const list = document.getElementById('historyList');
+
+    if (history.length === 0) {
+      section.classList.add('hidden');
+      return;
+    }
+
+    section.classList.remove('hidden');
+
+    list.innerHTML = history.slice(0, 7).map(item => `
+      <div class="history-item">
+        <div>
+          <span class="val">${item.systolic}/${item.diastolic}</span>
+          <span style="color:var(--text-soft);font-size:12.5px;margin-right:8px;">mmHg</span>
+        </div>
+        <div class="time">${item.time} — ${item.status}</div>
+      </div>
+    `).join('');
+  }
+
+  /* ========== خروج ========== */
+  function logout() {
+    if (confirm('آیا مطمئن هستید که می‌خواهید خارج شوید؟')) {
+      currentUser = null;
+      history = [];
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('mainSection').classList.add('hidden');
+      document.getElementById('resultBox').classList.add('hidden');
+      document.getElementById('historySection').classList.add('hidden');
+      document.getElementById('loginForm').reset();
+      document.getElementById('bpForm').reset();
+    }
+  }
+</script>
+
+</body>
+</html>
